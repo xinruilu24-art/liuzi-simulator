@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留子模拟器</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script src="vendor/peerjs.min.js"></script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div id="panel-status" class="panel">
+      <div id="st-date"></div>
+      <div id="st-weather"></div>
+      <div id="st-stats"></div>
+    </div>
+    <div id="panel-goal" class="panel"></div>
+    <div id="panel-map" class="panel"><canvas id="minimap" width="210" height="170"></canvas></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="alert" class="hidden"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="chatlog"></div>
+  <input id="chatinput" class="hidden" maxlength="60" placeholder="说点什么，回车发送">
+  <div id="help">WASD 走路 · Shift 跑 · E 互动 · Tab 手机 · 滚轮缩放<span id="help-mp"> · 回车聊天 · F 给附近的人转账</span></div>
+  <button id="btn-phone">📱 手机</button>
+</div>
+
+<div id="overlay" class="hidden"><div id="overlay-box"></div></div>
+
+<div id="menu">
+  <div id="menu-box">
+    <h1>留子模拟器</h1>
+    <p class="sub">通勤、上课、小组作业、做饭、防贼，还有找爸妈要生活费</p>
+    <div class="row">
+      <label>去哪留学</label>
+      <div id="countries">
+        <button class="country on" data-c="toronto">🍁 加拿大 · 多伦多</button>
+        <button class="country locked" data-c="london" disabled>💂 英国 · 伦敦（即将开放）</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>名字</label>
+      <input id="in-name" maxlength="10" placeholder="留子">
+    </div>
+    <div class="row">
+      <label>衣服</label><div id="pick-shirt" class="swatches"></div>
+    </div>
+    <div class="row">
+      <label>头发</label><div id="pick-hair" class="swatches"></div>
+    </div>
+    <div class="row buttons">
+      <button id="btn-single" class="primary">单人开始</button>
+      <button id="btn-continue">继续上次</button>
+    </div>
+    <div class="row buttons">
+      <button id="btn-host">创建房间</button>
+      <input id="in-code" maxlength="5" placeholder="房间码">
+      <button id="btn-join">加入房间</button>
+    </div>
+    <p id="menu-msg"></p>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
